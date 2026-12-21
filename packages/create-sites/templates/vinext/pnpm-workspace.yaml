@@ -1,0 +1,10 @@
+packages:
+  - '.'
+allowBuilds:
+  esbuild: true
+  workerd: true
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+overrides:
+  fflate: 0.7.5

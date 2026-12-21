@@ -11,9 +11,10 @@ pnpm create @openai/sites@latest my-site --yes --add-ons d1,r2,shadcn
 ```
 
 Use `--yes` for noninteractive generation. Dependencies are not installed by
-default; pass `--install` to install them. The `d1` add-on adds a D1 binding and
-Drizzle, `r2` adds an R2 binding, `auth` adds ChatGPT authentication helpers,
-and `shadcn` adds shadcn/ui with its complete component set.
+default; pass `--install` to install them. Generated projects require Node.js
+22.19 or later. The `d1` add-on adds a D1 binding and Drizzle, `r2` adds an R2
+binding, `auth` adds ChatGPT authentication helpers, and `shadcn` adds
+shadcn/ui with its complete component set.
 
 The `shadcn` add-on uses the Base UI Nova preset with neutral colors, Geist,
 Lucide icons, and CSS variables. It includes all 61 entries available through

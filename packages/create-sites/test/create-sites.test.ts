@@ -18,8 +18,11 @@ const workspaces: string[] = [];
 
 type GeneratedPackage = {
   name: string;
+  engines?: { node?: string };
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
+  overrides?: Record<string, string>;
+  resolutions?: Record<string, string>;
   scripts?: Record<string, string>;
 };
 
@@ -132,6 +135,7 @@ describe('create-sites', () => {
 
     const projectPackage = await readPackage(project);
     expect(projectPackage.name).toBe('sites-project');
+    expect(projectPackage.engines?.node).toBe('>=22.19.0');
     expect(projectPackage.scripts?.start).toBe(
       'wrangler dev --config dist/server/wrangler.json',
     );
@@ -143,10 +147,21 @@ describe('create-sites', () => {
     expect(projectPackage.dependencies?.['react-server-dom-webpack']).toEqual(
       expect.any(String),
     );
+    expect(projectPackage.overrides).toEqual({ fflate: '0.7.5' });
+    expect(projectPackage.resolutions).toEqual({ fflate: '0.7.5' });
     expect(projectPackage.devDependencies?.vinext).toBeUndefined();
     expect(
       projectPackage.devDependencies?.['react-server-dom-webpack'],
     ).toBeUndefined();
+    const pnpmWorkspace = await readFile(
+      join(project, 'pnpm-workspace.yaml'),
+      'utf8',
+    );
+    expect(pnpmWorkspace).toContain("packages:\n  - '.'");
+    expect(pnpmWorkspace).toContain('fflate: 0.7.5');
+    expect(pnpmWorkspace).toContain('esbuild: true');
+    expect(pnpmWorkspace).toContain('workerd: true');
+    expect(pnpmWorkspace).toContain('onlyBuiltDependencies:');
 
     const pluginVersion =
       projectPackage.dependencies?.['@openai/sites-vite-plugin'] ??
@@ -433,6 +448,7 @@ describe('create-sites', () => {
 
     for (const relativePath of [
       'package.json',
+      'pnpm-workspace.yaml',
       '.openai/hosting.json',
       'vite.config.ts',
       'db/index.ts',
