@@ -190,7 +190,7 @@ async function createSite(
       'react-day-picker': '9.8.1',
       'react-resizable-panels': '4.5.8',
       recharts: '3.8.0',
-      shadcn: '4.18.0',
+      shadcn: '4.24.1',
       'tailwind-merge': '3.6.0',
       'tw-animate-css': '1.4.0',
     };
